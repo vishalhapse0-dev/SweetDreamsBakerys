@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Dreams Bakery — Fresh, Small-Batch, Every Morning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+
+  :root{
+    --cream:      #FFF9F3;
+    --mint:       #CFE8DA;
+    --mint-deep:  #8EBFA8;
+    --peach:      #F8D5B8;
+    --peach-deep: #ED9F6E;
+    --lavender:   #E4D8EF;
+    --lavender-deep: #B497D6;
+    --plum:       #43303B;
+    --plum-soft:  #6E5A65;
+    --berry:      #C15374;
+    --berry-deep: #9E3D5A;
+    --line:       #E8DED2;
+
+    --font-display: "Fraunces", serif;
+    --font-body: "Karla", sans-serif;
+
+    --container: 1180px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--plum);
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  h1,h2,h3{ font-family:var(--font-display); margin:0; font-weight:600; color:var(--plum); }
+  p{ margin:0; }
+  ul{ margin:0; padding:0; list-style:none; }
+  section{ position:relative; }
+  .wrap{ max-width:var(--container); margin:0 auto; padding:0 32px; }
+
+  :focus-visible{ outline:3px solid var(--berry-deep); outline-offset:3px; border-radius:4px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ===================== SCALLOP DIVIDER (pastry-crust edge, used instead of a hairline rule) ===================== */
+  .scallop{
+    width:100%;
+    height:26px;
+    display:block;
+    line-height:0;
+  }
+  .scallop svg{ width:100%; height:100%; display:block; }
+
+  /* ===================== NAV ===================== */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,249,243,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    max-width:var(--container); margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--font-display); font-size:1.5rem; font-weight:600;
+    color:var(--plum);
+  }
+  .brand .mark{
+    width:34px; height:34px; border-radius:50% 50% 46% 54% / 55% 48% 52% 45%;
+    background:conic-gradient(from 200deg, var(--peach), var(--lavender), var(--mint), var(--peach));
+    flex-shrink:0;
+  }
+  nav.links{ display:flex; gap:34px; }
+  nav.links a{
+    font-size:0.98rem; font-weight:600; color:var(--plum-soft);
+    padding:6px 2px; border-bottom:2px solid transparent;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  nav.links a:hover{ color:var(--berry-deep); border-color:var(--peach-deep); }
+  .nav-cta{
+    background:var(--berry); color:#fff !important; font-weight:700;
+    padding:11px 22px; border-radius:999px;
+    box-shadow:0 6px 16px rgba(193,83,116,0.28);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-1px); box-shadow:0 8px 20px rgba(193,83,116,0.36); }
+  .nav-toggle{ display:none; }
+
+  /* ===================== HERO ===================== */
+  .hero{
+    padding:76px 0 40px;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero-copy .kicker{
+    font-family:var(--font-display); font-style:italic; font-weight:500;
+    font-size:1.15rem; color:var(--berry-deep); margin-bottom:14px; display:block;
+  }
+  .hero-copy h1{
+    font-size:clamp(2.6rem, 5vw, 4rem);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+  }
+  .hero-copy h1 em{
+    font-style:italic; font-weight:500; color:var(--berry-deep);
+  }
+  .hero-copy .sub{
+    margin-top:22px; max-width:46ch;
+    font-size:1.12rem; color:var(--plum-soft);
+  }
+  .hero-actions{ display:flex; gap:16px; margin-top:34px; flex-wrap:wrap; }
+  .btn{
+    display:inline-block; padding:14px 28px; border-radius:999px;
+    font-weight:700; font-size:0.98rem; font-family:var(--font-body);
+    border:2px solid transparent; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .2s ease;
+  }
+  .btn-primary{
+    background:var(--berry); color:#fff;
+    box-shadow:0 8px 20px rgba(193,83,116,0.3);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(193,83,116,0.4); }
+  .btn-ghost{
+    background:transparent; border-color:var(--plum);
+    color:var(--plum);
+  }
+  .btn-ghost:hover{ background:var(--plum); color:var(--cream); }
+
+  .hero-stats{ display:flex; gap:34px; margin-top:44px; }
+  .hero-stats div strong{ font-family:var(--font-display); font-size:1.7rem; display:block; color:var(--plum); }
+  .hero-stats div span{ font-size:0.88rem; color:var(--plum-soft); }
+
+  /* Hero illustration: soft blob cluster made purely from CSS shapes, no stock imagery */
+  .hero-art{
+    position:relative; height:440px;
+  }
+  .blob{ position:absolute; border-radius:50%; }
+  .blob.b1{
+    width:300px; height:300px; background:var(--mint);
+    top:10px; right:40px;
+    border-radius:42% 58% 65% 35% / 45% 40% 60% 55%;
+  }
+  .blob.b2{
+    width:190px; height:190px; background:var(--peach);
+    bottom:10px; left:10px;
+    border-radius:60% 40% 45% 55% / 55% 60% 40% 45%;
+  }
+  .blob.b3{
+    width:130px; height:130px; background:var(--lavender);
+    top:60px; left:60px;
+    border-radius:50% 50% 40% 60% / 60% 40% 60% 40%;
+  }
+  /* simple croissant glyph */
+  .pastry{
+    position:absolute; top:130px; left:110px; width:220px; height:220px;
+    z-index:2;
+  }
+  .pastry svg{ width:100%; height:100%; filter:drop-shadow(0 18px 24px rgba(67,48,59,0.18)); }
+
+  /* ===================== MARQUEE STRIP ===================== */
+  .strip{
+    background:var(--plum); color:var(--cream);
+    padding:16px 0; overflow:hidden; white-space:nowrap;
+  }
+  .strip .track{
+    display:inline-flex; gap:48px;
+    animation:scroll 26s linear infinite;
+    font-family:var(--font-display); font-style:italic; font-size:1.15rem;
+  }
+  .strip .track span{ opacity:0.9; }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ===================== SECTION HEADINGS ===================== */
+  .section-head{
+    max-width:620px; margin-bottom:52px;
+  }
+  .section-head h2{ font-size:clamp(2rem, 3.4vw, 2.7rem); line-height:1.12; }
+  .section-head p{ margin-top:16px; color:var(--plum-soft); font-size:1.06rem; }
+
+  /* ===================== MENU / CATEGORIES ===================== */
+  .menu{ padding:90px 0 70px; }
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .menu-card{
+    padding:36px 30px; border-radius:28px;
+    position:relative; overflow:hidden;
+    min-height:230px;
+    display:flex; flex-direction:column; justify-content:flex-end;
+  }
+  .menu-card.c1{ background:var(--mint); }
+  .menu-card.c2{ background:var(--peach); }
+  .menu-card.c3{ background:var(--lavender); }
+  .menu-card .icon{
+    position:absolute; top:26px; right:26px; width:56px; height:56px; opacity:0.55;
+  }
+  .menu-card h3{ font-size:1.5rem; margin-bottom:8px; }
+  .menu-card p{ color:var(--plum-soft); font-size:0.98rem; }
+
+  /* ===================== TODAY'S SPECIALS ===================== */
+  .specials{ padding:70px 0 100px; }
+  .specials-list{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+  }
+  .item{
+    background:#fff; border-radius:22px; padding:22px 22px 26px;
+    border:1px solid var(--line);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .item:hover{ transform:translateY(-4px); box-shadow:0 16px 30px rgba(67,48,59,0.08); }
+  .item .thumb{
+    width:100%; aspect-ratio:1/1; border-radius:16px; margin-bottom:16px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .item:nth-child(4n+1) .thumb{ background:var(--peach); }
+  .item:nth-child(4n+2) .thumb{ background:var(--mint); }
+  .item:nth-child(4n+3) .thumb{ background:var(--lavender); }
+  .item:nth-child(4n+4) .thumb{ background:#F3E3D3; }
+  .item .thumb svg{ width:58%; height:58%; }
+  .item .row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+  .item h4{ font-family:var(--font-display); font-weight:600; font-size:1.1rem; }
+  .item .price{ font-family:var(--font-display); font-style:italic; color:var(--berry-deep); font-size:1.05rem; white-space:nowrap; }
+  .item p.desc{ margin-top:8px; font-size:0.92rem; color:var(--plum-soft); }
+
+  /* ===================== ABOUT / STORY ===================== */
+  .story{ padding:70px 0 100px; background:linear-gradient(180deg, transparent, #FBF0E4 40%, #FBF0E4 60%, transparent); }
+  .story .wrap{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px; align-items:center; }
+  .story-art{ position:relative; height:380px; }
+  .story-art .frame{
+    position:absolute; inset:0; border-radius:36px 36px 200px 36px;
+    background:var(--lavender);
+  }
+  .story-art .frame::after{
+    content:""; position:absolute; inset:18px;
+    border-radius:28px 28px 180px 28px;
+    background:var(--peach);
+    opacity:0.55;
+  }
+  .story-copy .kicker{
+    font-family:var(--font-display); font-style:italic; color:var(--berry-deep); font-size:1.1rem;
+  }
+  .story-copy h2{ margin-top:12px; font-size:clamp(1.9rem,3vw,2.5rem); line-height:1.14; }
+  .story-copy p{ margin-top:20px; color:var(--plum-soft); max-width:52ch; }
+  .story-copy p + p{ margin-top:14px; }
+  .story-sign{
+    margin-top:28px; font-family:var(--font-display); font-style:italic; font-size:1.3rem;
+  }
+
+  /* ===================== TESTIMONIALS ===================== */
+  .voices{ padding:70px 0 100px; }
+  .voices-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .voice{
+    background:#fff; border:1px solid var(--line); border-radius:24px;
+    padding:30px 26px;
+  }
+  .voice p.quote{ font-size:1.02rem; color:var(--plum); }
+  .voice .who{ margin-top:20px; display:flex; align-items:center; gap:12px; }
+  .voice .avatar{
+    width:38px; height:38px; border-radius:50%;
+  }
+  .voice:nth-child(1) .avatar{ background:var(--mint-deep); }
+  .voice:nth-child(2) .avatar{ background:var(--peach-deep); }
+  .voice:nth-child(3) .avatar{ background:var(--lavender-deep); }
+  .voice .who strong{ display:block; font-size:0.94rem; }
+  .voice .who span{ font-size:0.85rem; color:var(--plum-soft); }
+
+  /* ===================== VISIT / HOURS ===================== */
+  .visit{ padding:20px 0 100px; }
+  .visit .panel{
+    background:var(--plum); color:var(--cream);
+    border-radius:36px; padding:56px;
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:40px;
+  }
+  .visit h2{ color:var(--cream); font-size:clamp(1.8rem,2.6vw,2.3rem); }
+  .visit .lead{ color:#D9C9D1; margin-top:14px; max-width:36ch; }
+  .hours-list{ display:flex; flex-direction:column; gap:10px; }
+  .hours-list li{ display:flex; justify-content:space-between; font-size:0.98rem; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:10px; }
+  .hours-list li span:last-child{ color:#E8B9C6; font-weight:600; }
+  .visit-contact p{ margin-bottom:14px; color:#D9C9D1; }
+  .visit-contact strong{ display:block; color:var(--cream); font-size:1.05rem; margin-bottom:2px; }
+  .visit .btn-primary{ margin-top:18px; }
+
+  /* ===================== FOOTER ===================== */
+  footer{ padding:60px 0 40px; }
+  .footer-top{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr 1.2fr; gap:40px;
+    padding-bottom:40px; border-bottom:1px solid var(--line);
+  }
+  .footer-top h4{ font-family:var(--font-body); font-weight:700; font-size:0.95rem; margin-bottom:16px; color:var(--plum); }
+  .footer-top ul li{ margin-bottom:10px; }
+  .footer-top ul li a{ color:var(--plum-soft); font-size:0.95rem; }
+  .footer-top ul li a:hover{ color:var(--berry-deep); }
+  .footer-brand p{ margin-top:14px; color:var(--plum-soft); max-width:32ch; font-size:0.95rem; }
+  .newsletter{ display:flex; margin-top:16px; border-radius:999px; border:1.5px solid var(--line); overflow:hidden; background:#fff; }
+  .newsletter input{
+    border:none; padding:12px 16px; flex:1; font-family:var(--font-body); font-size:0.92rem; background:transparent; color:var(--plum);
+  }
+  .newsletter input:focus{ outline:none; }
+  .newsletter button{
+    border:none; background:var(--berry); color:#fff; padding:0 20px; font-weight:700; cursor:pointer;
+  }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; padding-top:26px; flex-wrap:wrap; gap:12px;
+  }
+  .footer-bottom p{ color:var(--plum-soft); font-size:0.88rem; }
+  .socials{ display:flex; gap:14px; }
+  .socials a{
+    width:36px; height:36px; border-radius:50%; background:var(--mint);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .socials a:hover{ background:var(--peach); }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 900px){
+    nav.links{ display:none; }
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero-art{ height:320px; order:-1; }
+    .menu-grid{ grid-template-columns:1fr 1fr; }
+    .specials-list{ grid-template-columns:1fr 1fr; }
+    .story .wrap{ grid-template-columns:1fr; }
+    .story-art{ height:260px; }
+    .voices-grid{ grid-template-columns:1fr; }
+    .visit .panel{ grid-template-columns:1fr; }
+    .footer-top{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width: 560px){
+    .menu-grid, .specials-list{ grid-template-columns:1fr; }
+    .footer-top{ grid-template-columns:1fr; }
+    .hero-stats{ flex-wrap:wrap; row-gap:16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a href="#top" class="brand"><span class="mark"></span>Sweet Dreams</a>
+    <nav class="links">
+      <a href="#menu">Menu</a>
+      <a href="#specials">Today's Bakes</a>
+      <a href="#story">Our Story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a href="#visit" class="nav-cta">Order ahead</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="kicker">Baked before sunrise, gone by noon</span>
+        <h1>Little pastries, <em>big</em> mornings.</h1>
+        <p class="sub">Sweet Dreams is a corner bakery making small-batch croissants, cakes, and coffee from scratch every single day — no freezers, no shortcuts.</p>
+        <div class="hero-actions">
+          <a href="#specials" class="btn btn-primary">See today's bakes</a>
+          <a href="#visit" class="btn btn-ghost">Find us</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>6am</strong><span>first batch out</span></div>
+          <div><strong>28</strong><span>recipes, all handmade</span></div>
+          <div><strong>1 dozen</strong><span>ingredients we trust</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="pastry">
+          <svg viewBox="0 0 220 220" fill="none">
+            <path d="M30 130 C10 100 20 60 55 45 C70 38 85 45 95 60 C105 45 120 38 135 45 C170 60 180 100 160 130 C150 150 130 165 110 170 C90 175 75 168 60 155 C45 165 30 150 30 130 Z"
+              fill="#F0AE7E" stroke="#43303B" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M55 45 C65 65 70 90 60 120" stroke="#9E3D5A" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+            <path d="M95 60 C100 85 100 110 90 140" stroke="#9E3D5A" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+            <path d="M135 45 C130 70 135 100 145 125" stroke="#9E3D5A" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="scallop" aria-hidden="true">
+    <svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0,0 Q10,20 20,0 Q30,20 40,0 Q50,20 60,0 Q70,20 80,0 Q90,20 100,0 Q110,20 120,0 Q130,20 140,0 Q150,20 160,0 Q170,20 180,0 Q190,20 200,0 Q210,20 220,0 Q230,20 240,0 Q250,20 260,0 Q270,20 280,0 Q290,20 300,0 Q310,20 320,0 Q330,20 340,0 Q350,20 360,0 Q370,20 380,0 Q390,20 400,0 L400,0 L0,0 Z" fill="#43303B"/></svg>
+  </div>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="strip" aria-hidden="true">
+    <div class="track">
+      <span>Butter croissants</span><span>Cardamom buns</span><span>Sourdough loaves</span><span>Berry tarts</span><span>Pour-over coffee</span><span>Custom cakes</span>
+      <span>Butter croissants</span><span>Cardamom buns</span><span>Sourdough loaves</span><span>Berry tarts</span><span>Pour-over coffee</span><span>Custom cakes</span>
+    </div>
+  </div>
+
+  <!-- ============ MENU CATEGORIES ============ -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Three cases, one kitchen.</h2>
+        <p>Everything comes out of a single kitchen behind the counter — pastry, cake, and coffee all made to order through the day.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card c1">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 12c0-4 3-7 8-7s8 3 8 7" stroke="#43303B" stroke-width="1.6"/><path d="M4 12h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-2z" stroke="#43303B" stroke-width="1.6"/></svg>
+          <h3>Pastry case</h3>
+          <p>Croissants, danishes, morning buns — laminated fresh from 5am.</p>
+        </div>
+        <div class="menu-card c2">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 21V11a8 8 0 0 1 16 0v10" stroke="#43303B" stroke-width="1.6"/><path d="M4 15h16" stroke="#43303B" stroke-width="1.6"/></svg>
+          <h3>Cake counter</h3>
+          <p>Whole cakes, slices, and custom orders for birthdays and everything else.</p>
+        </div>
+        <div class="menu-card c3">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M6 3v4M10 3v4M14 3v4" stroke="#43303B" stroke-width="1.6" stroke-linecap="round"/><path d="M4 9h13a3 3 0 0 1 3 3 4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9z" stroke="#43303B" stroke-width="1.6"/></svg>
+          <h3>Coffee bar</h3>
+          <p>Slow pour-overs and espresso from a local roaster, poured to order.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TODAY'S SPECIALS ============ -->
+  <section class="specials" id="specials">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Today's bakes</h2>
+        <p>The board changes daily depending on what's in season — here's what's coming out of the oven today.</p>
+      </div>
+      <div class="specials-list">
+
+        <div class="item">
+          <div class="thumb"><svg viewBox="0 0 60 60" fill="none"><path d="M8 34c-4-8 0-18 12-21 5-2 10 1 12 6 2-5 7-8 12-6 12 3 16 13 12 21-2 5-8 9-14 10-4 1-8 -1-10-4-2 3-6 5-10 4-6-1-12-5-14-10Z" fill="#ED9F6E" stroke="#43303B" stroke-width="2"/></svg></div>
+          <div class="row"><h4>Butter croissant</h4><span class="price">$4.25</span></div>
+          <p class="desc">72-hour laminated dough, baked to order.</p>
+        </div>
+
+        <div class="item">
+          <div class="thumb"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="34" r="16" fill="#8EBFA8" stroke="#43303B" stroke-width="2"/><path d="M20 22c2-6 6-10 10-10s8 4 10 10" stroke="#43303B" stroke-width="2" fill="none"/></svg></div>
+          <div class="row"><h4>Cardamom bun</h4><span class="price">$4.75</span></div>
+          <p class="desc">Swedish-style, rolled with fresh cardamom.</p>
+        </div>
+
+        <div class="item">
+          <div class="thumb"><svg viewBox="0 0 60 60" fill="none"><rect x="12" y="20" width="36" height="22" rx="4" fill="#B497D6" stroke="#43303B" stroke-width="2"/><circle cx="22" cy="26" r="2.5" fill="#43303B"/><circle cx="32" cy="30" r="2.5" fill="#43303B"/><circle cx="40" cy="24" r="2.5" fill="#43303B"/></svg></div>
+          <div class="row"><h4>Berry tart</h4><span class="price">$5.50</span></div>
+          <p class="desc">Vanilla custard, whatever berries are ripest.</p>
+        </div>
+
+        <div class="item">
+          <div class="thumb"><svg viewBox="0 0 60 60" fill="none"><path d="M18 40V22c0-3 2-5 5-5h14c3 0 5 2 5 5v18" stroke="#43303B" stroke-width="2" fill="none"/><rect x="16" y="40" width="28" height="6" rx="3" fill="#ED9F6E" stroke="#43303B" stroke-width="2"/></svg></div>
+          <div class="row"><h4>Sourdough loaf</h4><span class="price">$8.00</span></div>
+          <p class="desc">Naturally leavened, 24-hour cold proof.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="story-art"><div class="frame"></div></div>
+      <div class="story-copy">
+        <span class="kicker">How it started</span>
+        <h2>A kitchen table, a bad oven, and too much sourdough starter.</h2>
+        <p>Sweet Dreams began as weekend baking for neighbors — a folding table outside a one-bedroom apartment and more loaves than any one household could eat.</p>
+        <p>Three years later we still bake the same way: small batches, real butter, and a schedule built around how long dough actually needs, not how long we'd like it to take.</p>
+        <p class="story-sign">— Priya, founder & head baker</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="scallop" aria-hidden="true">
+    <svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0,0 Q10,20 20,0 Q30,20 40,0 Q50,20 60,0 Q70,20 80,0 Q90,20 100,0 Q110,20 120,0 Q130,20 140,0 Q150,20 160,0 Q170,20 180,0 Q190,20 200,0 Q210,20 220,0 Q230,20 240,0 Q250,20 260,0 Q270,20 280,0 Q290,20 300,0 Q310,20 320,0 Q330,20 340,0 Q350,20 360,0 Q370,20 380,0 Q390,20 400,0 L400,0 L0,0 Z" fill="#E4D8EF"/></svg>
+  </div>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="voices">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What the regulars say</h2>
+      </div>
+      <div class="voices-grid">
+        <div class="voice">
+          <p class="quote">"I've reorganized my whole commute around walking past this place at 7am for a warm croissant."</p>
+          <div class="who"><span class="avatar"></span><div><strong>Maya R.</strong><span>Regular since 2023</span></div></div>
+        </div>
+        <div class="voice">
+          <p class="quote">"Ordered a birthday cake with two days' notice and they still asked what flavors my kid actually likes."</p>
+          <div class="who"><span class="avatar"></span><div><strong>Daniel O.</strong><span>Cake order</span></div></div>
+        </div>
+        <div class="voice">
+          <p class="quote">"The sourdough is the only bread my sourdough-snob roommate will actually eat."</p>
+          <div class="who"><span class="avatar"></span><div><strong>Ines T.</strong><span>Weekly loaf pickup</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT / HOURS ============ -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="panel">
+        <div>
+          <h2>Come say hello</h2>
+          <p class="lead">We're a small storefront, so weekend mornings get cozy — arrive early for first pick of the case.</p>
+          <a href="#" class="btn btn-primary">Order ahead</a>
+        </div>
+        <div>
+          <ul class="hours-list">
+            <li><span>Mon – Fri</span><span>6:00am – 3:00pm</span></li>
+            <li><span>Saturday</span><span>7:00am – 4:00pm</span></li>
+            <li><span>Sunday</span><span>7:00am – 2:00pm</span></li>
+          </ul>
+        </div>
+        <div class="visit-contact">
+          <p><strong>Address</strong>Hadapsar, Pune</p>
+          <p><strong>Phone</strong>8381068608</p>
+          <p><strong>Email</strong>sweetdreams@gmail.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="brand"><span class="mark"></span>Sweet Dreams</a>
+        <p>A small neighborhood bakery baking everything from scratch, every morning.</p>
+        <div class="newsletter">
+          <label for="newsletter-email" class="sr-only" style="position:absolute;left:-9999px;">Email address</label>
+          <input id="newsletter-email" type="email" placeholder="Your email">
+          <button type="button">Join</button>
+        </div>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#menu">Pastries</a></li>
+          <li><a href="#menu">Cakes</a></li>
+          <li><a href="#menu">Coffee</a></li>
+          <li><a href="#specials">Today's bakes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Bakery</h4>
+        <ul>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#visit">Visit us</a></li>
+          <li><a href="#">Custom cakes</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#">Hadapsar, Pune</a></li>
+          <li><a href="#">8381068608</a></li>
+          <li><a href="#">sweetdreams@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Sweet Dreams Bakery. Free template — customize freely.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">◐</a>
+        <a href="#" aria-label="Facebook">◑</a>
+        <a href="#" aria-label="Pinterest">◒</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
